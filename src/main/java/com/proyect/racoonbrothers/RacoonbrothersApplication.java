@@ -13,6 +13,7 @@ public class RacoonbrothersApplication {
 		SpringApplication.run(RacoonbrothersApplication.class, args);
 //		BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 //		System.out.println(encoder.encode("12345678"));
+//		System.out.println("$2a$10$n2X4MTha61ZmelkFV8aEweF1lWBM89OTHLf8/Wdu4x1lUzAE07ZF2");
 //		System.out.println(new Date());
 	}
 

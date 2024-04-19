@@ -9,19 +9,9 @@ import lombok.*;
 public class RacoonBrohterException extends Exception{
 
     private ExceptionDetails details;
-    private String messageDev;
 
-
-    public RacoonBrohterException(String messageDev, Throwable e, ExceptionDetails details){
-        super(e.getMessage());
-        this.messageDev = messageDev;
+    public RacoonBrohterException(ExceptionDetails details,String exceptionMessage) {
+        super(exceptionMessage);
         this.details = details;
     }
-
-    public RacoonBrohterException(String messageDev, String messageException, ExceptionDetails details){
-        super(messageException);
-        this.messageDev = messageDev;
-        this.details = details;
-    }
-
 }

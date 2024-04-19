@@ -1,10 +1,14 @@
 package com.proyect.racoonbrothers.exception;
 
-import lombok.Data;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
+@AllArgsConstructor
 public class ExceptionDetails {
 
     private Integer status;
@@ -12,7 +16,6 @@ public class ExceptionDetails {
     private String messageUser = "Ha ocurrido un error inesperado, por favor contacte al administrador";
 
     public ExceptionDetails(String messageUser, String severity){
-        super();
         this.messageUser = messageUser;
         this.severity = severity;
     }

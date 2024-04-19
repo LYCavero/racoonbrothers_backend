@@ -1,5 +1,8 @@
 package com.proyect.racoonbrothers.validator.impl;
 
+import com.proyect.racoonbrothers.exception.ApiUnauthorized;
+import com.proyect.racoonbrothers.exception.ExceptionDetails;
+import com.proyect.racoonbrothers.exception.RacoonBrohterException;
 import com.proyect.racoonbrothers.rest.LoginRequest;
 import com.proyect.racoonbrothers.validator.AuthValidator;
 import org.springframework.stereotype.Service;
@@ -10,7 +13,7 @@ import java.util.Objects;
 @Service
 public class AuthValidatorImpl implements AuthValidator {
     @Override
-        public void validateLogin(LoginRequest loginRequest) {
+        public void validateLogin(LoginRequest loginRequest) throws RacoonBrohterException {
         if (Objects.isNull(loginRequest) ||
                 loginRequest.getUsername().isBlank() ||
                 loginRequest.getPassword().isBlank()) {
@@ -64,13 +67,13 @@ public class AuthValidatorImpl implements AuthValidator {
 //
 //    }
 
-    private boolean isValidEmail(String email) {
-        return email.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,6}$");
-    }
+//    private boolean isValidEmail(String email) {
+//        return email.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,6}$");
+//    }
 
-    private void messageLogin(String message){
+    private void messageLogin(String message) throws ApiUnauthorized {
 //        throw new ApiUnauthorized("Error en la validación del login",message, new ExceptionDetails(message,"error"));
-//        throw new ApiUnauthorized(message);
+        throw new ApiUnauthorized(new ExceptionDetails(message,"error"));
     }
 
 //    private void messageRegister(String message) throws ApiForbidden {
