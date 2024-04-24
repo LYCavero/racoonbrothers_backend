@@ -30,4 +30,22 @@ public class AuthController {
         return ResponseEntity.ok(authService.login(loginRequest));
     }
 
+    @GetMapping(value = "/verify-account")
+    public ResponseEntity<?> verifyAccount(@RequestParam String email, @RequestParam String otp){
+        return ResponseEntity.ok(authService.verifyAccount(email,otp));
+    }
+
+
+//    Obtener el código OTP para activar la cuenta
+    @PostMapping(value = "/regenerate-otp")
+    public ResponseEntity<?> regenerateOtp(@RequestParam String email){
+        return ResponseEntity.ok(authService.regenerateOtp(email));
+    }
+
+//    Obtener el código OTP, prueba sin log
+    @PostMapping(value = "/send-mail")
+    public void sendMail(@RequestParam String mail){
+        authService.sendMail(mail);
+    }
+
 }

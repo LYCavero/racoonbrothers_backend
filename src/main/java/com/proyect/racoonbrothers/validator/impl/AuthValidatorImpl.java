@@ -72,15 +72,7 @@ public class AuthValidatorImpl implements AuthValidator {
 //    }
 
     private void messageLogin(String message) throws ApiUnauthorized {
-//        throw new ApiUnauthorized("Error en la validación del login",message, new ExceptionDetails(message,"error"));
-        throw new ApiUnauthorized(new ExceptionDetails(message,"error"));
+        throw new ApiUnauthorized(new ExceptionDetails("error",message));
     }
-
-//    private void messageRegister(String message) throws ApiForbidden {
-//        throw new ApiForbidden("Error en la validación del registro",message, new ExceptionDetails(message,"error"));
-//    }
-
-
-
 
 }

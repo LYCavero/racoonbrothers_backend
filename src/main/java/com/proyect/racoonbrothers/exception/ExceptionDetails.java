@@ -15,7 +15,7 @@ public class ExceptionDetails {
     private String severity = "error";
     private String messageUser = "Ha ocurrido un error inesperado, por favor contacte al administrador";
 
-    public ExceptionDetails(String messageUser, String severity){
+    public ExceptionDetails(String severity, String messageUser){
         this.messageUser = messageUser;
         this.severity = severity;
     }

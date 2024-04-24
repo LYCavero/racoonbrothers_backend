@@ -11,7 +11,7 @@ import lombok.Setter;
 @NoArgsConstructor
 public class BaseResponse {
 
-    private Integer code;
+    private Integer status;
     private String message;
 
 }
