@@ -11,13 +11,16 @@ import lombok.Setter;
 @AllArgsConstructor
 public class ExceptionDetails {
 
-    private Integer status;
-    private String severity = "error";
-    private String messageUser = "Ha ocurrido un error inesperado, por favor contacte al administrador";
+    private Integer status = 500;
+    private String message = "Ha ocurrido un error inesperado, por favor contacte al administrador";
 
-    public ExceptionDetails(String severity, String messageUser){
-        this.messageUser = messageUser;
-        this.severity = severity;
+    public ExceptionDetails(String messageUser){
+        this.message = messageUser;
+    }
+
+    public ExceptionDetails(String messageUser,Integer status){
+        this.message = messageUser;
+        this.status = status;
     }
 
 }

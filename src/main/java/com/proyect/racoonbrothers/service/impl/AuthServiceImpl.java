@@ -1,18 +1,16 @@
 package com.proyect.racoonbrothers.service.impl;
 
-import com.proyect.racoonbrothers.dto.UserDto;
-import com.proyect.racoonbrothers.entity.AccountTb;
-import com.proyect.racoonbrothers.entity.OtpTb;
-import com.proyect.racoonbrothers.entity.PersonTb;
-import com.proyect.racoonbrothers.entity.RoleTb;
+import com.proyect.racoonbrothers.controller.rest.LoginRequest;
+import com.proyect.racoonbrothers.controller.rest.LoginResponse;
+import com.proyect.racoonbrothers.controller.rest.RegenerateOtpResponse;
+import com.proyect.racoonbrothers.controller.rest.VerifyAccountResponse;
+import com.proyect.racoonbrothers.data.entity.AccountTb;
+import com.proyect.racoonbrothers.data.entity.OtpTb;
+import com.proyect.racoonbrothers.data.entity.PersonTb;
 import com.proyect.racoonbrothers.repository.AccountRepository;
 import com.proyect.racoonbrothers.repository.OtpRepository;
 import com.proyect.racoonbrothers.repository.PersonRepository;
 import com.proyect.racoonbrothers.repository.RoleRepository;
-import com.proyect.racoonbrothers.rest.LoginRequest;
-import com.proyect.racoonbrothers.rest.LoginResponse;
-import com.proyect.racoonbrothers.rest.RegenerateOtpResponse;
-import com.proyect.racoonbrothers.rest.VerifyAccountResponse;
 import com.proyect.racoonbrothers.service.AuthService;
 import com.proyect.racoonbrothers.service.EmailService;
 import com.proyect.racoonbrothers.util.LogUtil;
@@ -58,12 +56,12 @@ public class AuthServiceImpl implements AuthService {
                 response.setStatus(403);
                 response.setMessage("la cuenta no está verificada");
             } else {
-                UserDto user = new UserDto();
-                user.setIdAccount(accountExist.get().getId());
+                /*AccountDto user = new AccountDto();
+                user.setIdAccount(accountExist.get().getId());*/
 //            user.setUsername(accountExist.get().getUsername());
-                Optional<RoleTb> role = roleRepository.findById(account.getIdRole());
+               /* Optional<RoleTb> role = roleRepository.findById(account.getIdRole());*/
 //                user.setRole("USER");
-                user.setRole(role.get().getName().name());
+               /* user.setRole(role.get().getName().name());*/
                 response.setStatus(200);
                 response.setMessage("Inicio de sesión exitoso");
 //                response.setToken(jwtUtils.generateToken(user));
@@ -162,4 +160,13 @@ public class AuthServiceImpl implements AuthService {
         }
         return response;
     }
+
+//    @Override
+//    public RecoverAccountByEmailResponse recoverAccountByEmail(RecoverAccountByEmailRequest recoverAccountByEmailRequest) {
+//        RecoverAccountByEmailResponse response = new RecoverAccountByEmailResponse();
+//
+//
+//
+//        return response;
+//    }
 }

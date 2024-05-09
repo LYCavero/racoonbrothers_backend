@@ -1,6 +1,6 @@
 package com.proyect.racoonbrothers.repository;
 
-import com.proyect.racoonbrothers.entity.RoleTb;
+import com.proyect.racoonbrothers.data.entity.RoleTb;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

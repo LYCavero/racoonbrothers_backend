@@ -1,9 +1,9 @@
 package com.proyect.racoonbrothers.service;
 
-import com.proyect.racoonbrothers.rest.LoginRequest;
-import com.proyect.racoonbrothers.rest.LoginResponse;
-import com.proyect.racoonbrothers.rest.RegenerateOtpResponse;
-import com.proyect.racoonbrothers.rest.VerifyAccountResponse;
+import com.proyect.racoonbrothers.controller.rest.LoginRequest;
+import com.proyect.racoonbrothers.controller.rest.LoginResponse;
+import com.proyect.racoonbrothers.controller.rest.RegenerateOtpResponse;
+import com.proyect.racoonbrothers.controller.rest.VerifyAccountResponse;
 
 public interface AuthService {
     LoginResponse login(LoginRequest loginRequest);
@@ -13,4 +13,6 @@ public interface AuthService {
     void sendMail(String mail);
 
     VerifyAccountResponse verifyAccount(String email, String otp);
+
+//    RecoverAccountByEmailResponse recoverAccountByEmail(RecoverAccountByEmailRequest recoverAccountByEmailRequest);
 }

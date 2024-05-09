@@ -1,9 +1,10 @@
 package com.proyect.racoonbrothers.validator.impl;
 
+import com.proyect.racoonbrothers.exception.ApiBadRequest;
 import com.proyect.racoonbrothers.exception.ApiUnauthorized;
 import com.proyect.racoonbrothers.exception.ExceptionDetails;
-import com.proyect.racoonbrothers.exception.RacoonBrohterException;
-import com.proyect.racoonbrothers.rest.LoginRequest;
+import com.proyect.racoonbrothers.exception.RacoonBrotherException;
+import com.proyect.racoonbrothers.controller.rest.LoginRequest;
 import com.proyect.racoonbrothers.validator.AuthValidator;
 import org.springframework.stereotype.Service;
 
@@ -13,11 +14,11 @@ import java.util.Objects;
 @Service
 public class AuthValidatorImpl implements AuthValidator {
     @Override
-        public void validateLogin(LoginRequest loginRequest) throws RacoonBrohterException {
+        public void validateLogin(LoginRequest loginRequest) throws RacoonBrotherException {
         if (Objects.isNull(loginRequest) ||
                 loginRequest.getUsername().isBlank() ||
                 loginRequest.getPassword().isBlank()) {
-            messageLogin("usuario o contraseña inválidos");
+            messageLogin();
         }
 
         if (loginRequest.getUsername().length() <= 4) {
@@ -72,7 +73,10 @@ public class AuthValidatorImpl implements AuthValidator {
 //    }
 
     private void messageLogin(String message) throws ApiUnauthorized {
-        throw new ApiUnauthorized(new ExceptionDetails("error",message));
+        throw new ApiUnauthorized(new ExceptionDetails(message));
+    }
+    private void messageLogin() throws ApiBadRequest {
+        throw new ApiBadRequest(new ExceptionDetails("Ingrese un username y contraseña"));
     }
 
 }
