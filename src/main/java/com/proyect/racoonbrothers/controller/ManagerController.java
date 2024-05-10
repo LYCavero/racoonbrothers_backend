@@ -43,12 +43,12 @@ public class ManagerController {
         return ResponseEntity.ok(managerService.managerRegisterOrder(token,managerRegisterOrderRequest));
     }
 
-//    Lista de los pedidos registrados
-//    @GetMapping(value = "/order/list",produces = MediaType.APPLICATION_JSON_VALUE)
-//    public ResponseEntity<?> listManagerOrder(@RequestHeader HttpHeaders headers) throws RacoonBrotherException {
-//        AccountDto token = tokenValidator.verification(headers.getFirst(HttpHeaders.AUTHORIZATION) , ERole.GERENTE.name());
-//        return ResponseEntity.ok(managerService.listManagerOrder());
-//    }
+//    Lista de los articulos registrados
+    @GetMapping(value = "/stock/list",produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> listManagerStock(@RequestHeader HttpHeaders headers) throws RacoonBrotherException {
+        AccountDto token = tokenValidator.verification(headers.getFirst(HttpHeaders.AUTHORIZATION) , ERole.GERENTE.name());
+        return ResponseEntity.ok(managerService.listManagerStock());
+    }
 
 
 

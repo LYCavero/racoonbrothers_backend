@@ -1,14 +1,8 @@
 package com.proyect.racoonbrothers.data.dao.impl;
 
 import com.proyect.racoonbrothers.data.dao.BossDao;
-import com.proyect.racoonbrothers.data.dto.BossOrderDto;
-import com.proyect.racoonbrothers.data.dto.BossOrderProductDto;
-import com.proyect.racoonbrothers.data.dto.BossProductDto;
-import com.proyect.racoonbrothers.data.mappers.BossEmployeeResultMapper;
-import com.proyect.racoonbrothers.data.mappers.BossOrderProductResultMapper;
-import com.proyect.racoonbrothers.data.mappers.BossOrderResultMapper;
-import com.proyect.racoonbrothers.data.mappers.BossProductResultMapper;
-import com.proyect.racoonbrothers.data.dto.BossEmployeeDto;
+import com.proyect.racoonbrothers.data.dto.*;
+import com.proyect.racoonbrothers.data.mappers.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -91,5 +85,41 @@ public class BossDaoImpl implements BossDao {
         query.append("WHERE recordOrder.id = (?); ");
 
         return jdbcTemplate.query(query.toString(), new BossOrderProductResultMapper(),idRecordOrder);
+    }
+
+    @Override
+    public List<BossStockDto> listResultBossStock() {
+        StringBuilder query = new StringBuilder();
+        query.append("SELECT ");
+        query.append("id, ");
+        query.append("name, ");
+        query.append("unit, ");
+        query.append("price_unit as priceUnit, ");
+        query.append("amount ");
+        query.append("FROM STOCK; ");
+
+        return jdbcTemplate.query(query.toString(), new BossStockResultMapper());
+    }
+
+    @Override
+    public List<BossNoticeDto> listResultBossNotice() {
+        StringBuilder query = new StringBuilder();
+        query.append("SELECT ");
+        query.append("notice.id as idRecordNotice, ");
+        query.append("notice.id_account as idAccount, ");
+        query.append("notice.id_person as idPerson, ");
+        query.append("notice.description, ");
+        query.append("notice.read_boss as readBoss, ");
+        query.append("person.name as name, ");
+        query.append("person.lastname as lastname, ");
+        query.append("person.mother_lastname as motherLastname, ");
+        query.append("notice.create_time as createTime, ");
+        query.append("notice.update_time as updateTime ");
+        query.append("FROM record_notices notice ");
+        query.append("LEFT JOIN people person ON person.id = notice.id_person ");
+        query.append("LEFT JOIN accounts account ON account.id = notice.id_account ");
+        query.append("WHERE account.status = 1 OR account.status = 9; ");
+
+        return jdbcTemplate.query(query.toString(), new BossNoticeResultMapper());
     }
 }

@@ -10,6 +10,7 @@ import java.util.Date;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity(name = "accounts")
+@ToString
 public class AccountTb {
 
     @Id

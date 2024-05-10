@@ -23,4 +23,14 @@ public interface BossService {
     BossEditEmployeeResponse bossEditEmployee(BossEditEmployeeRequest bossEditEmployeeRequest);
 
     BossEditAccountEmployeeResponse bossEditAccountEmployee(BossEditAccountEmployeeRequest bossEditAccountEmployeeRequest);
+
+    BossRegisterStockResponse bossRegisterStock(BossRegisterStockRequest bossRegisterStockRequest);
+
+    BossStockListResponse listBossStock();
+
+    BossRegisterStockAmountResponse bossRegisterStockAmount(BossRegisterStockAmountRequest bossRegisterStockAmountRequest);
+
+    BossEditStockResponse bossEditStock(BossEditStockRequest bossEditStockRequest);
+
+    BossNoticeListResponse listBossNotice();
 }

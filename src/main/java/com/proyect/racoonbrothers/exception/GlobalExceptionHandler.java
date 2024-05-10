@@ -21,6 +21,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(value = {Exception.class,RuntimeException.class})
     public ResponseEntity<?> handleException(WebRequest webRequest, Exception exception) {
         ExceptionDetails exceptionDetails = new ExceptionDetails();
+        System.out.println(exception.getCause());
         exceptionDetails.setStatus(500);
         if (exception.getCause() != null){
             LogUtil.error("handleException() -> "+ exception.getMessage());

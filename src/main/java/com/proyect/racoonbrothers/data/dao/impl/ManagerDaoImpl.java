@@ -3,6 +3,7 @@ package com.proyect.racoonbrothers.data.dao.impl;
 import com.proyect.racoonbrothers.data.dao.ManagerDao;
 import com.proyect.racoonbrothers.data.dto.ManagerEmployeeDto;
 import com.proyect.racoonbrothers.data.dto.ManagerProductDto;
+import com.proyect.racoonbrothers.data.dto.ManagerStockDto;
 import com.proyect.racoonbrothers.data.mappers.ManagerEmployeeResultMapper;
 import com.proyect.racoonbrothers.data.mappers.ManagerProductResultMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -50,5 +51,19 @@ public class ManagerDaoImpl implements ManagerDao {
         query.append("where rol.id = 4; ");
 
         return  jdbcTemplate.query(query.toString(), new ManagerEmployeeResultMapper());
+    }
+
+    @Override
+    public List<ManagerStockDto> listResultManagerStock() {
+        StringBuilder query = new StringBuilder();
+        query.append("SELECT ");
+        query.append("id, ");
+        query.append("name, ");
+        query.append("unit, ");
+        query.append("price_unit as priceUnit, ");
+        query.append("amount ");
+        query.append("FROM STOCK; ");
+
+        return jdbcTemplate.query(query.toString(), new ManagerStockResultMapper());
     }
 }

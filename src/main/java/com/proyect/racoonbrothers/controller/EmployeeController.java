@@ -30,27 +30,27 @@ public class EmployeeController {
     public String test() throws ParseException {
 
         Date date = new Date();
-        LogUtil.info(""+date);
-        LogUtil.info(date.getTime()+"");
+        LogUtil.info("" + date);
+        LogUtil.info(date.getTime() + "");
         LogUtil.info(DateUtil.getDateTimeStamp());
         Date date1 = new SimpleDateFormat("yyyy-MM-dd").parse("2024-05-08 02:00:31");
-        LogUtil.info(date1.getTime()+"");
-        LogUtil.info(date.compareTo(new Date(1714599583000L))+"");
+        LogUtil.info(date1.getTime() + "");
+        LogUtil.info(date.compareTo(new Date(1714599583000L)) + "");
 
         return "Hola empleado";
     }
 
-//    Registro de entrada
-    @PostMapping(value = "/register-entry",produces = MediaType.APPLICATION_JSON_VALUE)
+    //    Registro de entrada
+    @PostMapping(value = "/register-entry", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> employeeRegistryEntry(@RequestHeader HttpHeaders headers) throws RacoonBrotherException {
-        AccountDto token = tokenValidator.verification(headers.getFirst(HttpHeaders.AUTHORIZATION) , ERole.EMPLEADO.name());
+        AccountDto token = tokenValidator.verification(headers.getFirst(HttpHeaders.AUTHORIZATION), ERole.EMPLEADO.name());
         return ResponseEntity.ok(employeeService.employeeRegistryEntry(token.getIdAccount()));
     }
 
-//    Registro de salida
-    @PostMapping(value = "/register-departure",produces = MediaType.APPLICATION_JSON_VALUE)
+    //    Registro de salida
+    @PostMapping(value = "/register-departure", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> employeeRegistryDeparture(@RequestHeader HttpHeaders headers) throws RacoonBrotherException {
-        AccountDto token = tokenValidator.verification(headers.getFirst(HttpHeaders.AUTHORIZATION) , ERole.EMPLEADO.name());
+        AccountDto token = tokenValidator.verification(headers.getFirst(HttpHeaders.AUTHORIZATION), ERole.EMPLEADO.name());
         return ResponseEntity.ok(employeeService.employeeRegistryDeparture(token.getIdAccount()));
     }
 

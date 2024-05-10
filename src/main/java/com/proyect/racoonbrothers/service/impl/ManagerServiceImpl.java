@@ -3,6 +3,7 @@ package com.proyect.racoonbrothers.service.impl;
 import com.proyect.racoonbrothers.controller.rest.*;
 import com.proyect.racoonbrothers.data.dao.ManagerDao;
 import com.proyect.racoonbrothers.data.dto.*;
+import com.proyect.racoonbrothers.data.entity.StockTb;
 import com.proyect.racoonbrothers.service.CodeFactory;
 import com.proyect.racoonbrothers.service.ManagerDataProvider;
 import com.proyect.racoonbrothers.data.entity.OrderProductTb;
@@ -105,12 +106,26 @@ public class ManagerServiceImpl implements ManagerService {
         }
 
         registryOrder.setCreateTime(new Date());
-        registryOrder.setUpdateTime(registryOrder.getCreateTime());
         recordOrderRepository.save(registryOrder);
 
         managerRegisterOrderResponse.setStatus(200);
         managerRegisterOrderResponse.setMessage("Se registró el pedido");
         return managerRegisterOrderResponse;
+    }
+
+    @Override
+    public ManagerStockListResponse listManagerStock() {
+        ManagerStockListResponse managerStockListResponse = new ManagerStockListResponse();
+        List<ManagerStockDto> listManagerStock = managerDao.listResultManagerStock();
+        if (listManagerStock.isEmpty()){
+            managerStockListResponse.setStatus(204);
+            managerStockListResponse.setMessage("No hay insumos registrados");
+        } else {
+            managerStockListResponse.setStatus(200);
+            managerStockListResponse.setMessage("Se listan los insumos");
+        }
+        managerStockListResponse.setManagerStocks(listManagerStock);
+        return managerStockListResponse;
     }
 
     private OrderProductTb getOrderProductTb(ManagerOrderProductDto orderProduct, RecordOrderTb registryOrder) {

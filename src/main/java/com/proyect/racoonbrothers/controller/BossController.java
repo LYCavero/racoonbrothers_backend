@@ -50,7 +50,7 @@ public class BossController {
     //    Editar la cuenta de un empleado
     @PostMapping(value = "/employee/account/edit", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> bossEditAccountEmployee(@RequestHeader HttpHeaders headers,
-                                              @RequestBody BossEditAccountEmployeeRequest bossEditAccountEmployeeRequest) throws RacoonBrotherException {
+                                                     @RequestBody BossEditAccountEmployeeRequest bossEditAccountEmployeeRequest) throws RacoonBrotherException {
         AccountDto token = tokenValidator.verification(headers.getFirst(HttpHeaders.AUTHORIZATION), ERole.JEFE.name());
         return ResponseEntity.ok(bossService.bossEditAccountEmployee(bossEditAccountEmployeeRequest));
     }
@@ -109,7 +109,43 @@ public class BossController {
         return ResponseEntity.ok(bossService.listBossEmployeeHistoryAttendance(idAccount));
     }
 
-//
+    //    Registro de los artículos
+    @PostMapping(value = "/stock/register", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> bossRegisterStock(@RequestBody BossRegisterStockRequest bossRegisterStockRequest,
+                                               @RequestHeader HttpHeaders headers) throws RacoonBrotherException {
+        AccountDto token = tokenValidator.verification(headers.getFirst(HttpHeaders.AUTHORIZATION), ERole.JEFE.name());
+        return ResponseEntity.ok(bossService.bossRegisterStock(bossRegisterStockRequest));
+    }
+
+    //    Registro de cantidad de artículos
+    @PostMapping(value = "/stock/amount/register", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> bossRegisterStockAmount(@RequestBody BossRegisterStockAmountRequest bossRegisterStockAmountRequest,
+                                                     @RequestHeader HttpHeaders headers) throws RacoonBrotherException {
+        AccountDto token = tokenValidator.verification(headers.getFirst(HttpHeaders.AUTHORIZATION), ERole.JEFE.name());
+        return ResponseEntity.ok(bossService.bossRegisterStockAmount(bossRegisterStockAmountRequest));
+    }
+
+    //    Editar la información del artículo
+    @PostMapping(value = "/stock/edit", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> bossEditStock(@RequestBody BossEditStockRequest bossEditStockRequest,
+                                           @RequestHeader HttpHeaders headers) throws RacoonBrotherException {
+        AccountDto token = tokenValidator.verification(headers.getFirst(HttpHeaders.AUTHORIZATION), ERole.JEFE.name());
+        return ResponseEntity.ok(bossService.bossEditStock(bossEditStockRequest));
+    }
+
+    //    Listar los artículos
+    @GetMapping(value = "/stock/list", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> listBossStock(@RequestHeader HttpHeaders headers) throws RacoonBrotherException {
+        AccountDto token = tokenValidator.verification(headers.getFirst(HttpHeaders.AUTHORIZATION), ERole.JEFE.name());
+        return ResponseEntity.ok(bossService.listBossStock());
+    }
+
+    //    Recibir los avisos de los empleados
+    @GetMapping(value = "/notice/list", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> listBossNotice(@RequestHeader HttpHeaders headers) throws RacoonBrotherException {
+        AccountDto token = tokenValidator.verification(headers.getFirst(HttpHeaders.AUTHORIZATION), ERole.JEFE.name());
+        return ResponseEntity.ok(bossService.listBossNotice());
+    }
 
 
 }
